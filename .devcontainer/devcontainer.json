@@ -8,10 +8,12 @@
       "extensions": [
         "Dart-Code.flutter",
         "Nash.awesome-flutter-snippets",
-        "miguelsolorio.symbols"
+        "miguelsolorio.symbols",
+        "enkia.tokyo-night"
       ],
       "settings": {
         "dart.flutterSdkPath": "/home/codespace/flutter",
+        "workbench.colorTheme": "Tokyo Night Storm",
         "workbench.iconTheme": "symbols"
       }
     }
