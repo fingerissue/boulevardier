@@ -1,0 +1,20 @@
+{
+  "name": "Boulevardier",
+  "remoteEnv": {
+    "PATH": "/home/codespace/flutter/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Dart-Code.flutter",
+        "Nash.awesome-flutter-snippets",
+        "miguelsolorio.symbols"
+      ],
+      "settings": {
+        "dart.flutterSdkPath": "/home/codespace/flutter",
+        "workbench.iconTheme": "symbols"
+      }
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh"
+}
