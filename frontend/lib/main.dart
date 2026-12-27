@@ -1,20 +1,6 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:boulevardier/app/app.dart';
+import 'package:flutter/widgets.dart';
 
 void main() {
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Fingerissue',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: Scaffold(),
-    );
-  }
+  runApp(const BoulevardierApp());
 }
