@@ -26,3 +26,6 @@ Desktop.ini
 *.pfx
 *.jks
 *.keystore
+
+# Temporary files
+tmp/
