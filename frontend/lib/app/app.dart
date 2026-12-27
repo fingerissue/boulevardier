@@ -1,3 +1,4 @@
+import 'package:boulevardier/features/home/home_page.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BoulevardierApp extends StatelessWidget {
@@ -10,7 +11,7 @@ class BoulevardierApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const Scaffold(),
+      home: HomePage(),
     );
   }
 }
