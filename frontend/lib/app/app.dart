@@ -11,7 +11,7 @@ class BoulevardierApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: HomePage(),
+      home: const HomePage(),
     );
   }
 }
