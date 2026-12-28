@@ -1,6 +1,7 @@
 import 'package:boulevardier/core/layout/site_nav_button.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_typography.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SiteHeader extends StatelessWidget {
@@ -20,54 +21,57 @@ class SiteHeader extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Row(
-              children: [
-                SizedBox(
-                  width: 28,
-                  height: 14,
-                  child: Stack(
-                    children: [
-                      Positioned(
-                        left: 0,
-                        child: Container(
-                          width: 14,
-                          height: 14,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.red.withAlpha(190),
+            child: InkWell(
+              onTap: () => context.go("/"),
+              child: Row(
+                children: [
+                  SizedBox(
+                    width: 28,
+                    height: 14,
+                    child: Stack(
+                      children: [
+                        Positioned(
+                          left: 0,
+                          child: Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.red.withAlpha(190),
+                            ),
                           ),
                         ),
-                      ),
-                      Positioned(
-                        left: 7,
-                        child: Container(
-                          width: 14,
-                          height: 14,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.green.withAlpha(210),
+                        Positioned(
+                          left: 7,
+                          child: Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.green.withAlpha(210),
+                            ),
                           ),
                         ),
-                      ),
-                      Positioned(
-                        left: 14,
-                        child: Container(
-                          width: 14,
-                          height: 14,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: AppColors.blue.withAlpha(230),
+                        Positioned(
+                          left: 14,
+                          child: Container(
+                            width: 14,
+                            height: 14,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: AppColors.blue.withAlpha(230),
+                            ),
                           ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
-                ),
-                const SizedBox(
-                  width: 8,
-                ),
-                const Text("Fingerissue", style: AppTypography.wordmark),
-              ],
+                  const SizedBox(
+                    width: 8,
+                  ),
+                  const Text("Fingerissue", style: AppTypography.wordmark),
+                ],
+              ),
             ),
           ),
           SizedBox(

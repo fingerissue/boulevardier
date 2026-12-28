@@ -79,6 +79,7 @@ class _SiteNavButtonState extends State<SiteNavButton> {
                 horizontal: 20,
               ),
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              splashFactory: NoSplash.splashFactory,
             ),
             onPressed: () => context.go(widget.path),
             child: Text(
