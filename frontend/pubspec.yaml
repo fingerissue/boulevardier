@@ -88,3 +88,10 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+  fonts:
+    - family: BricolageGrotesque
+      fonts:
+        - asset: assets/fonts/bricolage_grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf
+    - family: WantedSans
+      fonts:
+        - asset: assets/fonts/wanted_sans/WantedSansVariable.woff2
