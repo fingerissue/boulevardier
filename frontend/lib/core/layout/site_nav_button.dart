@@ -19,26 +19,40 @@ class SiteNavButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      style: TextButton.styleFrom(
-        backgroundColor: backgroundColor,
-        foregroundColor: foregroundColor,
-        side: const BorderSide(color: AppColors.ink, width: 2),
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(6),
-            topRight: Radius.circular(6),
-          ),
+    return Container(
+      foregroundDecoration: const BoxDecoration(
+        border: Border(
+          top: BorderSide(color: AppColors.ink, width: 2),
+          left: BorderSide(color: AppColors.ink, width: 2),
+          right: BorderSide(color: AppColors.ink, width: 2),
         ),
-        padding: const EdgeInsets.symmetric(
-          vertical: 12,
-          horizontal: 20,
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(6),
+          topRight: Radius.circular(6),
         ),
       ),
-      onPressed: () => context.go(path),
-      child: Text(
-        label,
-        style: AppTypography.label,
+      child: TextButton(
+        style: TextButton.styleFrom(
+          backgroundColor: backgroundColor,
+          foregroundColor: foregroundColor,
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(6),
+              topRight: Radius.circular(6),
+            ),
+          ),
+          side: BorderSide.none,
+          padding: const EdgeInsets.symmetric(
+            vertical: 12,
+            horizontal: 20,
+          ),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+        ),
+        onPressed: () => context.go(path),
+        child: Text(
+          label,
+          style: AppTypography.label,
+        ),
       ),
     );
   }
