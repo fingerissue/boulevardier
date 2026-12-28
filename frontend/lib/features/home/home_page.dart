@@ -1,4 +1,5 @@
 import 'package:boulevardier/core/layout/site_layout.dart';
+import 'package:boulevardier/theme/app_typography.dart';
 import 'package:flutter/widgets.dart';
 
 class HomePage extends StatelessWidget {
@@ -9,10 +10,7 @@ class HomePage extends StatelessWidget {
     return const SiteLayout(
       child: Text(
         "HOME",
-        style: TextStyle(
-          fontFamily: "BricolageGrotesque",
-          fontWeight: FontWeight(700),
-        ),
+        style: AppTypography.display,
       ),
     );
   }
