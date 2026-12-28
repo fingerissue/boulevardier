@@ -1,4 +1,4 @@
-import 'package:boulevardier/features/home/home_page.dart';
+import 'package:boulevardier/app/router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BoulevardierApp extends StatelessWidget {
@@ -6,12 +6,12 @@ class BoulevardierApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
+      routerConfig: appRouter,
       title: "Fingerissue",
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const HomePage(),
     );
   }
 }
