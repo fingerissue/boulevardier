@@ -1,3 +1,4 @@
+import 'package:boulevardier/theme/app_colors.dart';
 import 'package:flutter/painting.dart';
 
 class AppTypography {
@@ -9,19 +10,30 @@ class AppTypography {
     fontSize: 64,
     fontWeight: FontWeight(700),
   );
+
   static const TextStyle heading = TextStyle(
     fontFamily: displayFont,
     fontSize: 36,
     fontWeight: FontWeight(700),
   );
+
   static const TextStyle body = TextStyle(
     fontFamily: bodyFont,
     fontSize: 16,
     fontWeight: FontWeight(400),
   );
+
   static const TextStyle label = TextStyle(
     fontFamily: bodyFont,
     fontSize: 14,
     fontWeight: FontWeight(600),
+  );
+
+  static const TextStyle wordmark = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 24,
+    fontWeight: FontWeight(700),
+    letterSpacing: -0.8,
+    color: AppColors.ink,
   );
 }

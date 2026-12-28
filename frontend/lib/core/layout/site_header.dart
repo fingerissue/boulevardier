@@ -9,7 +9,7 @@ class SiteHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.fromLTRB(20, 4, 32, 4),
+      padding: const EdgeInsets.fromLTRB(20, 4, 32, 0),
       decoration: const BoxDecoration(
         color: AppColors.background,
         border: Border(bottom: BorderSide(color: AppColors.ink, width: 2.0)),
@@ -63,13 +63,11 @@ class SiteHeader extends StatelessWidget {
               SizedBox(
                 width: 8,
               ),
-              Text(
-                "Fingerissue",
-                style: AppTypography.heading.copyWith(fontSize: 24.0),
-              ),
+              Text("Fingerissue", style: AppTypography.wordmark),
             ],
           ),
           const Row(
+            spacing: 4,
             children: [
               SiteNavButton(
                 label: "Home",
