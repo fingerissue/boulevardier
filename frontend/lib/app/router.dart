@@ -9,26 +9,26 @@ final GoRouter appRouter = GoRouter(
   routes: <RouteBase>[
     GoRoute(
       path: '/',
-      builder: (BuildContext context, GoRouterState state) {
-        return const HomePage();
+      pageBuilder: (BuildContext context, GoRouterState state) {
+        return NoTransitionPage(child: const HomePage(), key: state.pageKey);
       },
     ),
     GoRoute(
       path: '/about',
-      builder: (BuildContext context, GoRouterState state) {
-        return const AboutPage();
+      pageBuilder: (BuildContext context, GoRouterState state) {
+        return NoTransitionPage(child: const AboutPage(), key: state.pageKey);
       },
     ),
     GoRoute(
       path: '/works',
-      builder: (BuildContext context, GoRouterState state) {
-        return const WorksPage();
+      pageBuilder: (BuildContext context, GoRouterState state) {
+        return NoTransitionPage(child: const WorksPage(), key: state.pageKey);
       },
     ),
     GoRoute(
       path: '/journal',
-      builder: (BuildContext context, GoRouterState state) {
-        return const JournalPage();
+      pageBuilder: (BuildContext context, GoRouterState state) {
+        return NoTransitionPage(child: const JournalPage(), key: state.pageKey);
       },
     ),
   ],
