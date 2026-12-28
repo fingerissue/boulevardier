@@ -9,9 +9,9 @@ class SiteHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.only(left: 20, right: 32),
+      padding: const EdgeInsets.fromLTRB(40, 20, 40, 0),
       decoration: const BoxDecoration(
-        color: AppColors.background,
+        color: AppColors.surface,
         border: Border(bottom: BorderSide(color: AppColors.ink, width: 2.0)),
       ),
       child: Row(

@@ -23,6 +23,7 @@ class SiteNavButton extends StatefulWidget {
 
 class _SiteNavButtonState extends State<SiteNavButton> {
   bool _isHovered = false;
+  static const double _tabBorderRadius = 10.0;
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +55,8 @@ class _SiteNavButtonState extends State<SiteNavButton> {
               right: BorderSide(color: AppColors.ink, width: 2),
             ),
             borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(6),
-              topRight: Radius.circular(6),
+              topLeft: Radius.circular(_tabBorderRadius),
+              topRight: Radius.circular(_tabBorderRadius),
             ),
           ),
           child: TextButton(
@@ -68,8 +69,8 @@ class _SiteNavButtonState extends State<SiteNavButton> {
                   : widget.foregroundColor,
               shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(6),
-                  topRight: Radius.circular(6),
+                  topLeft: Radius.circular(_tabBorderRadius),
+                  topRight: Radius.circular(_tabBorderRadius),
                 ),
               ),
               side: BorderSide.none,
