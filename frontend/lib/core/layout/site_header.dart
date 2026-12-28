@@ -1,6 +1,6 @@
+import 'package:boulevardier/core/layout/site_nav_button.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_typography.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class SiteHeader extends StatelessWidget {
@@ -69,43 +69,31 @@ class SiteHeader extends StatelessWidget {
               ),
             ],
           ),
-          Row(
+          const Row(
             children: [
-              TextButton(
-                onPressed: () {
-                  context.go("/");
-                },
-                child: const Text(
-                  "Home",
-                  style: AppTypography.label,
-                ),
+              SiteNavButton(
+                label: "Home",
+                path: "/",
+                backgroundColor: AppColors.background,
+                foregroundColor: AppColors.ink,
               ),
-              TextButton(
-                onPressed: () {
-                  context.go("/about");
-                },
-                child: const Text(
-                  "About",
-                  style: AppTypography.label,
-                ),
+              SiteNavButton(
+                label: "About",
+                path: "/about",
+                backgroundColor: AppColors.green,
+                foregroundColor: AppColors.background,
               ),
-              TextButton(
-                onPressed: () {
-                  context.go("/works");
-                },
-                child: const Text(
-                  "Works",
-                  style: AppTypography.label,
-                ),
+              SiteNavButton(
+                label: "Works",
+                path: "/works",
+                backgroundColor: AppColors.blue,
+                foregroundColor: AppColors.background,
               ),
-              TextButton(
-                onPressed: () {
-                  context.go("/journal");
-                },
-                child: const Text(
-                  "Journal",
-                  style: AppTypography.label,
-                ),
+              SiteNavButton(
+                label: "Journal",
+                path: "/journal",
+                backgroundColor: AppColors.red,
+                foregroundColor: AppColors.background,
               ),
             ],
           ),
