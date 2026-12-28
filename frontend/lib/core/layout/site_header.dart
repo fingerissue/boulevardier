@@ -70,34 +70,38 @@ class SiteHeader extends StatelessWidget {
               ],
             ),
           ),
-          const Row(
-            spacing: 4,
-            children: [
-              SiteNavButton(
-                label: "Home",
-                path: "/",
-                backgroundColor: AppColors.background,
-                foregroundColor: AppColors.ink,
-              ),
-              SiteNavButton(
-                label: "About",
-                path: "/about",
-                backgroundColor: AppColors.green,
-                foregroundColor: AppColors.background,
-              ),
-              SiteNavButton(
-                label: "Works",
-                path: "/works",
-                backgroundColor: AppColors.blue,
-                foregroundColor: AppColors.background,
-              ),
-              SiteNavButton(
-                label: "Journal",
-                path: "/journal",
-                backgroundColor: AppColors.red,
-                foregroundColor: AppColors.background,
-              ),
-            ],
+          SizedBox(
+            height: 50,
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              spacing: 4,
+              children: [
+                SiteNavButton(
+                  label: "Home",
+                  path: "/",
+                  backgroundColor: AppColors.background,
+                  foregroundColor: AppColors.ink,
+                ),
+                SiteNavButton(
+                  label: "About",
+                  path: "/about",
+                  backgroundColor: AppColors.green,
+                  foregroundColor: AppColors.background,
+                ),
+                SiteNavButton(
+                  label: "Works",
+                  path: "/works",
+                  backgroundColor: AppColors.blue,
+                  foregroundColor: AppColors.background,
+                ),
+                SiteNavButton(
+                  label: "Journal",
+                  path: "/journal",
+                  backgroundColor: AppColors.red,
+                  foregroundColor: AppColors.background,
+                ),
+              ],
+            ),
           ),
         ],
       ),

@@ -3,7 +3,7 @@ import 'package:boulevardier/theme/app_typography.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class SiteNavButton extends StatelessWidget {
+class SiteNavButton extends StatefulWidget {
   final String label;
   final String path;
   final Color backgroundColor;
@@ -18,44 +18,72 @@ class SiteNavButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
-    final bool isActive = path == GoRouterState.of(context).uri.path;
+  State<SiteNavButton> createState() => _SiteNavButtonState();
+}
 
-    return Transform.translate(
-      offset: isActive ? const Offset(0, 2) : const Offset(0, 0),
-      child: Container(
-        foregroundDecoration: const BoxDecoration(
-          border: Border(
-            top: BorderSide(color: AppColors.ink, width: 2),
-            left: BorderSide(color: AppColors.ink, width: 2),
-            right: BorderSide(color: AppColors.ink, width: 2),
+class _SiteNavButtonState extends State<SiteNavButton> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final bool isActive = widget.path == GoRouterState.of(context).uri.path;
+
+    return MouseRegion(
+      onEnter: (event) {
+        setState(() {
+          _isHovered = true;
+        });
+      },
+      onExit: (event) {
+        setState(() {
+          _isHovered = false;
+        });
+      },
+      child: Transform.translate(
+        offset: isActive ? const Offset(0, 2) : const Offset(0, 0),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOut,
+          constraints: BoxConstraints(
+            minHeight: _isHovered && !isActive ? 50 : 44,
           ),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(6),
-            topRight: Radius.circular(6),
+          foregroundDecoration: const BoxDecoration(
+            border: Border(
+              top: BorderSide(color: AppColors.ink, width: 2),
+              left: BorderSide(color: AppColors.ink, width: 2),
+              right: BorderSide(color: AppColors.ink, width: 2),
+            ),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(6),
+              topRight: Radius.circular(6),
+            ),
           ),
-        ),
-        child: TextButton(
-          style: TextButton.styleFrom(
-            backgroundColor: isActive ? AppColors.background : backgroundColor,
-            foregroundColor: isActive ? AppColors.ink : foregroundColor,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(6),
-                topRight: Radius.circular(6),
+          child: TextButton(
+            style: TextButton.styleFrom(
+              backgroundColor: isActive
+                  ? AppColors.background
+                  : widget.backgroundColor,
+              foregroundColor: isActive
+                  ? AppColors.ink
+                  : widget.foregroundColor,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(6),
+                  topRight: Radius.circular(6),
+                ),
               ),
+              side: BorderSide.none,
+              padding: const EdgeInsets.symmetric(
+                vertical: 12,
+                horizontal: 20,
+              ),
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
-            side: BorderSide.none,
-            padding: const EdgeInsets.symmetric(
-              vertical: 12,
-              horizontal: 20,
+            onPressed: () => context.go(widget.path),
+            child: Text(
+              widget.label,
+              style: AppTypography.label,
             ),
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          ),
-          onPressed: () => context.go(path),
-          child: Text(
-            label,
-            style: AppTypography.label,
           ),
         ),
       ),
