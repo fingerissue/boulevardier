@@ -6,6 +6,14 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SiteLayout(child: Text("HOME"));
+    return const SiteLayout(
+      child: Text(
+        "HOME",
+        style: TextStyle(
+          fontFamily: "BricolageGrotesque",
+          fontWeight: FontWeight(700),
+        ),
+      ),
+    );
   }
 }
