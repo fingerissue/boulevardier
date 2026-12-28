@@ -1,4 +1,5 @@
 import 'package:boulevardier/app/router.dart';
+import 'package:boulevardier/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 class BoulevardierApp extends StatelessWidget {
@@ -9,9 +10,7 @@ class BoulevardierApp extends StatelessWidget {
     return MaterialApp.router(
       routerConfig: appRouter,
       title: "Fingerissue",
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: AppTheme.light,
     );
   }
 }
