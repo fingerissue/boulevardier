@@ -1,5 +1,6 @@
 import 'package:boulevardier/core/widgets/image_placeholder.dart';
 import 'package:boulevardier/features/home/widgets/journal_card.dart';
+import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -10,8 +11,8 @@ class HomeJournal extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        horizontal: 40,
-        vertical: 48,
+        vertical: AppSpacing.sectionVertical,
+        horizontal: AppSpacing.pageHorizontal,
       ),
       child: JournalCard(
         image: const ImagePlaceholder(),

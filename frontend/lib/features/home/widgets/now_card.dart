@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:boulevardier/core/widgets/site_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -31,30 +32,16 @@ class NowCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Transform.rotate(
       angle: pi / 180,
-      child: Container(
-        decoration: BoxDecoration(
-          color: AppColors.yellow,
-          border: Border.all(
-            color: AppColors.ink,
-            width: 2,
-          ),
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: const [
-            BoxShadow(
-              color: AppColors.ink,
-              offset: Offset(5, 5),
-            ),
-          ],
-        ),
-        padding: const EdgeInsets.all(24),
+      child: SiteCard(
+        shadowColor: AppColors.ink,
+        backgroundColor: AppColors.yellow,
+        shadowOffset: const Offset(5, 5),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               "NOW / ${category.label}",
-              style: AppTypography.label.copyWith(
-                fontSize: 11,
-                letterSpacing: 1.2,
+              style: AppTypography.eyebrow.copyWith(
                 color: AppColors.ink,
               ),
             ),
@@ -73,9 +60,7 @@ class NowCard extends StatelessWidget {
             ),
             Text(
               description,
-              style: AppTypography.body.copyWith(
-                fontSize: 14,
-                height: 1.5,
+              style: AppTypography.cardDescription.copyWith(
                 color: AppColors.ink.withValues(
                   alpha: 0.85,
                 ),

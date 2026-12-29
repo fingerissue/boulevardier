@@ -1,4 +1,6 @@
+import 'package:boulevardier/core/widgets/image_frame.dart';
 import 'package:boulevardier/core/widgets/primary_button.dart';
+import 'package:boulevardier/core/widgets/site_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,20 +37,8 @@ class WorkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(24),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.ink, width: 2),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: accentColor,
-            offset: const Offset(6, 6),
-            blurRadius: 0,
-          ),
-        ],
-      ),
+    return SiteCard(
+      shadowColor: accentColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -85,21 +75,10 @@ class WorkCard extends StatelessWidget {
           const SizedBox(
             height: 16,
           ),
-          Container(
+          SizedBox(
             width: double.infinity,
             height: 256,
-            decoration: const BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(12)),
-            ),
-            foregroundDecoration: BoxDecoration(
-              border: Border.all(
-                color: AppColors.ink,
-                width: 1,
-              ),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: image,
+            child: ImageFrame(child: image),
           ),
           const SizedBox(
             height: 20,
@@ -123,10 +102,10 @@ class WorkCard extends StatelessWidget {
                     ),
                     Text(
                       description,
-                      style: AppTypography.body.copyWith(
-                        fontSize: 14,
-                        color: AppColors.ink.withValues(alpha: 0.8),
-                        height: 1.5,
+                      style: AppTypography.cardDescription.copyWith(
+                        color: AppColors.ink.withValues(
+                          alpha: 0.8,
+                        ),
                       ),
                     ),
                   ],

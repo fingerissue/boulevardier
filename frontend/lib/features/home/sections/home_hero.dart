@@ -1,5 +1,6 @@
 import 'package:boulevardier/core/widgets/primary_button.dart';
 import 'package:boulevardier/theme/app_colors.dart';
+import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,7 +11,10 @@ class HomeHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 40),
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSpacing.sectionVertical,
+        horizontal: AppSpacing.pageHorizontal,
+      ),
       child: Row(
         children: [
           Expanded(

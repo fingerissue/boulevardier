@@ -36,4 +36,18 @@ class AppTypography {
     letterSpacing: -0.8,
     color: AppColors.ink,
   );
+
+  static const TextStyle cardDescription = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 14,
+    fontWeight: FontWeight(400),
+    height: 1.5,
+  );
+
+  static const TextStyle eyebrow = TextStyle(
+    fontFamily: bodyFont,
+    fontSize: 11,
+    fontWeight: FontWeight(600),
+    letterSpacing: 1.2,
+  );
 }

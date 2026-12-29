@@ -1,6 +1,7 @@
 import 'package:boulevardier/core/layout/site_footer_graphic.dart';
 import 'package:boulevardier/core/layout/site_footer_link.dart';
 import 'package:boulevardier/theme/app_colors.dart';
+import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -26,7 +27,12 @@ class SiteFooter extends StatelessWidget {
             Expanded(
               flex: 3,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(40, 32, 0, 32),
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.pageHorizontal,
+                  32,
+                  0,
+                  32,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
