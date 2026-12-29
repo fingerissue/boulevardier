@@ -1,3 +1,4 @@
+import 'package:boulevardier/core/widgets/primary_button.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
@@ -134,34 +135,10 @@ class WorkCard extends StatelessWidget {
               const SizedBox(
                 width: 24,
               ),
-              TextButton(
+              PrimaryButton(
+                label: "Inspect",
+                icon: Icons.arrow_forward,
                 onPressed: onPressed,
-                style: TextButton.styleFrom(
-                  backgroundColor: AppColors.ink,
-                  foregroundColor: AppColors.background,
-                  textStyle: AppTypography.label,
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(6)),
-                  ),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 12,
-                  ),
-                  splashFactory: NoSplash.splashFactory,
-                ),
-                child: const Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text("Inspect"),
-                    SizedBox(
-                      width: 8,
-                    ),
-                    Icon(
-                      Icons.arrow_forward,
-                      size: 16,
-                    ),
-                  ],
-                ),
               ),
             ],
           ),
