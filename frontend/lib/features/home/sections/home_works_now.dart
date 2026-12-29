@@ -1,3 +1,4 @@
+import 'package:boulevardier/features/home/widgets/now_card.dart';
 import 'package:boulevardier/features/home/widgets/work_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_typography.dart';
@@ -43,6 +44,7 @@ class HomeWorksNow extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 flex: 2,
@@ -70,9 +72,10 @@ class HomeWorksNow extends StatelessWidget {
               ),
               const Expanded(
                 flex: 1,
-                child: Text(
-                  "Now",
-                  style: AppTypography.heading,
+                child: NowCard(
+                  category: NowCategory.study,
+                  title: "인생 심심하다",
+                  description: "잉여로운 삶.",
                 ),
               ),
             ],
