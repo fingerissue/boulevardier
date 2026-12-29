@@ -1,3 +1,4 @@
+import 'package:boulevardier/core/widgets/hover_tilt.dart';
 import 'package:boulevardier/core/widgets/image_placeholder.dart';
 import 'package:boulevardier/features/home/widgets/journal_note_card.dart';
 import 'package:boulevardier/features/home/widgets/now_card.dart';
@@ -22,14 +23,17 @@ class HomeCollection extends StatelessWidget {
         children: [
           Expanded(
             flex: 7,
-            child: WorkCard(
-              image: const ImagePlaceholder(),
-              title: "Boulevardier",
-              description: "Beyond the code, behind the creator. (임시)",
-              category: WorkCategory.web,
-              year: "2026",
-              accentColor: AppColors.blue,
-              onPressed: () => context.go("/works"),
+            child: HoverTilt(
+              angle: -1.0,
+              child: WorkCard(
+                image: const ImagePlaceholder(),
+                title: "Boulevardier",
+                description: "Beyond the code, behind the creator. (임시)",
+                category: WorkCategory.web,
+                year: "2026",
+                accentColor: AppColors.blue,
+                onPressed: () => context.go("/works"),
+              ),
             ),
           ),
           const SizedBox(
