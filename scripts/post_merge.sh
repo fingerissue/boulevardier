@@ -2,13 +2,13 @@
 
 set -e
 
-if [[ $# -ne 2 ]]; then
-    echo "Usage: $0 <target_branch> <merged_branch>" >&2
+if [[ $# -gt 2 ]]; then
+    echo "Usage: $0 [target_branch] [merged_branch]" >&2
     exit 1
 fi
 
-target_branch="$1"
-merged_branch="$2"
+target_branch="${1:-develop}"
+merged_branch="${2:-$(git branch --show-current)}"
 
 if [[ "$target_branch" == "$merged_branch" ]]; then
     echo "Error: Target and merged branches must be different." >&2
