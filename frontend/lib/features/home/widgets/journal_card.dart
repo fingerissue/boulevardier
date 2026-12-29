@@ -1,3 +1,4 @@
+import 'package:boulevardier/core/widgets/image_frame.dart';
 import 'package:boulevardier/core/widgets/primary_button.dart';
 import 'package:boulevardier/core/widgets/site_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
@@ -28,20 +29,7 @@ class JournalCard extends StatelessWidget {
             flex: 2,
             child: AspectRatio(
               aspectRatio: 16.0 / 9.0,
-              child: Container(
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(12)),
-                ),
-                foregroundDecoration: BoxDecoration(
-                  border: Border.all(
-                    color: AppColors.ink,
-                    width: 1,
-                  ),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                clipBehavior: Clip.antiAlias,
-                child: image,
-              ),
+              child: ImageFrame(child: image),
             ),
           ),
           const SizedBox(
