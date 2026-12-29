@@ -79,7 +79,7 @@ class SiteFooter extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Copyright 2026. Fingerissue. ALL RIGHTS RESERVED.",
+                          "Copyright 2026 Fingerissue. ALL RIGHTS RESERVED.",
                           style: AppTypography.label.copyWith(
                             fontSize: 12,
                             color: AppColors.background,
