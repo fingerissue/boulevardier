@@ -1,3 +1,4 @@
+import 'package:boulevardier/core/widgets/primary_button.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:go_router/go_router.dart';
@@ -40,34 +41,10 @@ class HomeHero extends StatelessWidget {
                 const SizedBox(
                   height: 24,
                 ),
-                TextButton(
+                PrimaryButton(
+                  label: "About me",
+                  icon: Icons.arrow_forward,
                   onPressed: () => context.go("/about"),
-                  style: TextButton.styleFrom(
-                    backgroundColor: AppColors.ink,
-                    foregroundColor: AppColors.background,
-                    textStyle: AppTypography.label,
-                    shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.all(Radius.circular(6)),
-                    ),
-                    padding: const EdgeInsets.symmetric(
-                      vertical: 12,
-                      horizontal: 20,
-                    ),
-                    splashFactory: NoSplash.splashFactory,
-                  ),
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text("About me"),
-                      SizedBox(
-                        width: 8,
-                      ),
-                      Icon(
-                        Icons.arrow_forward,
-                        size: 16,
-                      ),
-                    ],
-                  ),
                 ),
               ],
             ),
