@@ -1,6 +1,6 @@
 import 'package:boulevardier/core/widgets/primary_button.dart';
+import 'package:boulevardier/core/widgets/site_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
-import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -20,19 +20,8 @@ class JournalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: BoxBorder.all(
-          color: AppColors.ink,
-          width: 2,
-        ),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: const [
-          BoxShadow(color: AppColors.red, offset: Offset(6, 6)),
-        ],
-      ),
-      padding: const EdgeInsets.all(AppSpacing.cardPadding),
+    return SiteCard(
+      shadowColor: AppColors.red,
       child: Row(
         children: [
           Expanded(

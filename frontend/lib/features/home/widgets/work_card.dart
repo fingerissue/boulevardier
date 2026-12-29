@@ -1,6 +1,6 @@
 import 'package:boulevardier/core/widgets/primary_button.dart';
+import 'package:boulevardier/core/widgets/site_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
-import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,20 +36,8 @@ class WorkCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(AppSpacing.cardPadding),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: AppColors.ink, width: 2),
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: accentColor,
-            offset: const Offset(6, 6),
-            blurRadius: 0,
-          ),
-        ],
-      ),
+    return SiteCard(
+      shadowColor: accentColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
