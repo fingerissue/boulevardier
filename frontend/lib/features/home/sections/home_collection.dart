@@ -1,5 +1,5 @@
 import 'package:boulevardier/core/widgets/image_placeholder.dart';
-import 'package:boulevardier/features/home/widgets/journal_card.dart';
+import 'package:boulevardier/features/home/widgets/journal_note_card.dart';
 import 'package:boulevardier/features/home/widgets/now_card.dart';
 import 'package:boulevardier/features/home/widgets/work_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
@@ -48,8 +48,7 @@ class HomeCollection extends StatelessWidget {
                 const SizedBox(
                   height: 24,
                 ),
-                JournalCard(
-                  image: const ImagePlaceholder(),
+                JournalNoteCard(
                   title: "The Making of Boulevardier",
                   description: "대애애애애애충 설명하는 글.",
                   onPressed: () => context.go("/journal"),

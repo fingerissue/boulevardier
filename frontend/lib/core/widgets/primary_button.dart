@@ -6,11 +6,13 @@ class PrimaryButton extends StatelessWidget {
   final String label;
   final IconData icon;
   final VoidCallback onPressed;
+  final bool inverted;
 
   const PrimaryButton({
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.inverted = false,
     super.key,
   });
 
@@ -19,8 +21,8 @@ class PrimaryButton extends StatelessWidget {
     return TextButton(
       onPressed: onPressed,
       style: TextButton.styleFrom(
-        backgroundColor: AppColors.ink,
-        foregroundColor: AppColors.background,
+        backgroundColor: inverted ? AppColors.background : AppColors.ink,
+        foregroundColor: inverted ? AppColors.ink : AppColors.background,
         textStyle: AppTypography.label,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(6)),
