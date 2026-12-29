@@ -28,7 +28,7 @@ class HomeWorksNow extends StatelessWidget {
                 ),
               ),
               title: "Boulevardier",
-              description: "임시 설명",
+              description: "Beyond the code, behind the creator. (임시)",
               category: WorkCategory.web,
               year: "2026",
               accentColor: AppColors.blue,
