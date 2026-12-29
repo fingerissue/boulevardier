@@ -1,3 +1,4 @@
+import 'package:boulevardier/core/widgets/image_placeholder.dart';
 import 'package:boulevardier/features/home/widgets/now_card.dart';
 import 'package:boulevardier/features/home/widgets/work_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
@@ -17,16 +18,7 @@ class HomeWorksNow extends StatelessWidget {
           Expanded(
             flex: 2,
             child: WorkCard(
-              image: Container(
-                color: AppColors.surface,
-                child: const Center(
-                  child: Icon(
-                    Icons.image_outlined,
-                    size: 48,
-                    color: AppColors.ink,
-                  ),
-                ),
-              ),
+              image: const ImagePlaceholder(),
               title: "Boulevardier",
               description: "Beyond the code, behind the creator. (임시)",
               category: WorkCategory.web,
