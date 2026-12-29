@@ -124,10 +124,10 @@ class WorkCard extends StatelessWidget {
                     ),
                     Text(
                       description,
-                      style: AppTypography.body.copyWith(
-                        fontSize: 14,
-                        color: AppColors.ink.withValues(alpha: 0.8),
-                        height: 1.5,
+                      style: AppTypography.cardDescription.copyWith(
+                        color: AppColors.ink.withValues(
+                          alpha: 0.8,
+                        ),
                       ),
                     ),
                   ],

@@ -53,9 +53,7 @@ class NowCard extends StatelessWidget {
           children: [
             Text(
               "NOW / ${category.label}",
-              style: AppTypography.label.copyWith(
-                fontSize: 11,
-                letterSpacing: 1.2,
+              style: AppTypography.eyebrow.copyWith(
                 color: AppColors.ink,
               ),
             ),
@@ -74,9 +72,7 @@ class NowCard extends StatelessWidget {
             ),
             Text(
               description,
-              style: AppTypography.body.copyWith(
-                fontSize: 14,
-                height: 1.5,
+              style: AppTypography.cardDescription.copyWith(
                 color: AppColors.ink.withValues(
                   alpha: 0.85,
                 ),

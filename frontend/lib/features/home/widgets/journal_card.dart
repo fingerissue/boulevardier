@@ -65,10 +65,8 @@ class JournalCard extends StatelessWidget {
               children: [
                 Text(
                   "JOURNAL / VELOG SERIES",
-                  style: AppTypography.label.copyWith(
-                    fontSize: 11,
+                  style: AppTypography.eyebrow.copyWith(
                     color: AppColors.red,
-                    letterSpacing: 1.2,
                   ),
                 ),
                 const SizedBox(
@@ -83,9 +81,7 @@ class JournalCard extends StatelessWidget {
                 ),
                 Text(
                   description,
-                  style: AppTypography.body.copyWith(
-                    fontSize: 14,
-                    height: 1.5,
+                  style: AppTypography.cardDescription.copyWith(
                     color: AppColors.ink.withValues(
                       alpha: 0.8,
                     ),
