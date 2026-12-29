@@ -2,6 +2,7 @@ import 'package:boulevardier/core/widgets/image_placeholder.dart';
 import 'package:boulevardier/features/home/widgets/now_card.dart';
 import 'package:boulevardier/features/home/widgets/work_card.dart';
 import 'package:boulevardier/theme/app_colors.dart';
+import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,7 +12,10 @@ class HomeWorksNow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 48),
+      padding: const EdgeInsets.symmetric(
+        vertical: AppSpacing.sectionVertical,
+        horizontal: AppSpacing.pageHorizontal,
+      ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

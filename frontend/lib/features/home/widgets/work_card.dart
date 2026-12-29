@@ -1,5 +1,6 @@
 import 'package:boulevardier/core/widgets/primary_button.dart';
 import 'package:boulevardier/theme/app_colors.dart';
+import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -36,7 +37,7 @@ class WorkCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppSpacing.cardPadding),
       decoration: BoxDecoration(
         color: Colors.white,
         border: Border.all(color: AppColors.ink, width: 2),

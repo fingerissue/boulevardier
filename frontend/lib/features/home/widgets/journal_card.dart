@@ -1,5 +1,6 @@
 import 'package:boulevardier/core/widgets/primary_button.dart';
 import 'package:boulevardier/theme/app_colors.dart';
+import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -31,7 +32,7 @@ class JournalCard extends StatelessWidget {
           BoxShadow(color: AppColors.red, offset: Offset(6, 6)),
         ],
       ),
-      padding: const EdgeInsets.all(24),
+      padding: const EdgeInsets.all(AppSpacing.cardPadding),
       child: Row(
         children: [
           Expanded(
