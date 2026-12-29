@@ -12,7 +12,6 @@ class HomeHero extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(
-        vertical: AppSpacing.sectionVertical,
         horizontal: AppSpacing.pageHorizontal,
       ),
       child: Row(
