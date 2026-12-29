@@ -9,7 +9,7 @@ class HomeHero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 48, horizontal: 40),
+      padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 40),
       child: Row(
         children: [
           Expanded(
@@ -18,7 +18,7 @@ class HomeHero extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text.rich(
-                  TextSpan(
+                  const TextSpan(
                     children: [
                       TextSpan(text: "Beyond the code,\n"),
                       TextSpan(
@@ -29,10 +29,10 @@ class HomeHero extends StatelessWidget {
                   ),
                   style: AppTypography.display.copyWith(height: 1.05),
                 ),
-                SizedBox(
+                const SizedBox(
                   height: 24,
                 ),
-                Text(
+                const Text(
                   "이 부분과 위의 영어 부분,\n"
                   "모두 바꿔야 할 텍스트.",
                   style: AppTypography.body,
@@ -72,10 +72,10 @@ class HomeHero extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(
+          const SizedBox(
             width: 32,
           ),
-          Expanded(
+          const Expanded(
             flex: 2,
             child: Text(
               "Visual",
