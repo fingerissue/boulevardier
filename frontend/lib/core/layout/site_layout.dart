@@ -14,12 +14,19 @@ class SiteLayout extends StatelessWidget {
         builder: (context, constraints) {
           return SingleChildScrollView(
             child: ConstrainedBox(
-              constraints: BoxConstraints(minHeight: constraints.maxHeight),
+              constraints: BoxConstraints(
+                minHeight: constraints.maxHeight,
+              ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const SiteHeader(),
-                  child,
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: 1280,
+                    ),
+                    child: child,
+                  ),
                   const SiteFooter(),
                 ],
               ),
