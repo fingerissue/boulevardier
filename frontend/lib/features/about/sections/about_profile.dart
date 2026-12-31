@@ -1,3 +1,4 @@
+import 'package:boulevardier/features/about/widgets/about_profile_graphic.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
@@ -59,7 +60,7 @@ class AboutProfile extends StatelessWidget {
           const Expanded(
             flex: 3,
             child: Center(
-              child: Text("RIGHT"),
+              child: AboutProfileGraphic(),
             ),
           ),
         ],
