@@ -25,7 +25,7 @@ class AboutProfile extends StatelessWidget {
                   style: AppTypography.eyebrow,
                 ),
                 const SizedBox(
-                  height: 12,
+                  height: 8,
                 ),
                 Text.rich(
                   TextSpan(
@@ -40,13 +40,14 @@ class AboutProfile extends StatelessWidget {
                     ],
                     style: AppTypography.display.copyWith(
                       fontSize: 112,
-                      letterSpacing: -6,
+                      letterSpacing: -3,
                       color: AppColors.ink,
+                      height: 1.05,
                     ),
                   ),
                 ),
                 const SizedBox(
-                  height: 16,
+                  height: 12,
                 ),
                 Text(
                   "뭔가 적을 한 문장 정도..?",
