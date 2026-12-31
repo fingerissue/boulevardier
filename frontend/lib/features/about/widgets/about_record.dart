@@ -10,6 +10,5 @@ class AboutRecord extends StatelessWidget {
       "About Record",
       style: AppTypography.heading,
     );
-    ;
   }
 }
