@@ -5,11 +5,15 @@ class AboutMilestoneGroup extends StatelessWidget {
   final String title;
   final Color color;
   final List<Widget> children;
+  final VoidCallback onTogglePressed;
+  final bool isExpanded;
 
   const AboutMilestoneGroup({
     required this.title,
     required this.color,
+    this.isExpanded = false,
     required this.children,
+    required this.onTogglePressed,
     super.key,
   });
 
@@ -37,6 +41,43 @@ class AboutMilestoneGroup extends StatelessWidget {
           height: 16,
         ),
         ...children,
+        const SizedBox(
+          height: 16,
+        ),
+        TextButton(
+          onPressed: onTogglePressed,
+          style: TextButton.styleFrom(
+            foregroundColor: color,
+            padding: const EdgeInsets.all(0),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (isExpanded) ...const [
+                Icon(
+                  Icons.arrow_back,
+                  size: 14,
+                ),
+                SizedBox(
+                  width: 6,
+                ),
+              ],
+              Text(
+                isExpanded ? "Back to overview" : "View all",
+                style: AppTypography.label,
+              ),
+              if (!isExpanded) ...const [
+                SizedBox(
+                  width: 6,
+                ),
+                Icon(
+                  Icons.arrow_forward,
+                  size: 14,
+                ),
+              ],
+            ],
+          ),
+        ),
       ],
     );
   }
