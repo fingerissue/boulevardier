@@ -1,4 +1,5 @@
 import 'package:boulevardier/features/about/widgets/about_profile_graphic.dart';
+import 'package:boulevardier/features/about/widgets/rolling_period.dart';
 import 'package:boulevardier/theme/app_colors.dart';
 import 'package:boulevardier/theme/app_spacing.dart';
 import 'package:boulevardier/theme/app_typography.dart';
@@ -9,6 +10,13 @@ class AboutProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final titleStyle = AppTypography.display.copyWith(
+      fontSize: 112,
+      letterSpacing: -3,
+      color: AppColors.ink,
+      height: 1.05,
+    );
+
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.pageHorizontal,
@@ -31,19 +39,17 @@ class AboutProfile extends StatelessWidget {
                   TextSpan(
                     text: "Fingerissue",
                     children: [
-                      const TextSpan(
-                        text: ".",
-                        style: TextStyle(
-                          color: AppColors.red,
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.baseline,
+                        baseline: TextBaseline.alphabetic,
+                        child: RollingPeriod(
+                          style: titleStyle.copyWith(
+                            color: AppColors.red,
+                          ),
                         ),
                       ),
                     ],
-                    style: AppTypography.display.copyWith(
-                      fontSize: 112,
-                      letterSpacing: -3,
-                      color: AppColors.ink,
-                      height: 1.05,
-                    ),
+                    style: titleStyle,
                   ),
                 ),
                 const SizedBox(
