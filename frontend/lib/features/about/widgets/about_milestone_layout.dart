@@ -1,12 +1,12 @@
 import 'package:boulevardier/features/about/models/milestone_category.dart';
+import 'package:boulevardier/features/about/models/milestone_geometry.dart';
 import 'package:boulevardier/features/about/widgets/about_milestone_group.dart';
 import 'package:boulevardier/features/about/widgets/about_milestone_rail.dart';
-import 'package:boulevardier/features/about/widgets/about_milestone_size_reporter.dart';
 import 'package:boulevardier/features/about/widgets/about_milestone_transition.dart';
 import 'package:boulevardier/features/about/widgets/about_record_item.dart';
 import 'package:material_ui/material_ui.dart';
 
-class AboutMilestoneLayout extends StatefulWidget {
+class AboutMilestoneLayout extends StatelessWidget {
   final MilestoneCategory? selectedCategory;
   final ValueChanged<MilestoneCategory> onCategorySelected;
 
@@ -17,114 +17,280 @@ class AboutMilestoneLayout extends StatefulWidget {
   });
 
   @override
-  State<AboutMilestoneLayout> createState() => _AboutMilestoneLayoutState();
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // A resize or text-scale change invalidates both sets of measurements.
+        return _MilestoneViewport(
+          key: ValueKey((
+            constraints.maxWidth,
+            MediaQuery.textScalerOf(context),
+          )),
+          width: constraints.maxWidth,
+          selectedCategory: selectedCategory,
+          onCategorySelected: onCategorySelected,
+        );
+      },
+    );
+  }
 }
 
-class _AboutMilestoneLayoutState extends State<AboutMilestoneLayout> {
-  MilestoneCategory? get selectedCategory => widget.selectedCategory;
-  ValueChanged<MilestoneCategory> get onCategorySelected =>
-      widget.onCategorySelected;
+typedef _GroupId = (MilestoneCategory, bool);
+typedef _MilestoneAnimation = ({
+  MilestoneCategory? target,
+  MilestoneGeometry from,
+  MilestoneGeometry to,
+});
 
-  final Map<MilestoneCategory, double> _groupHeights = {};
+class _MilestoneViewport extends StatefulWidget {
+  final double width;
+  final MilestoneCategory? selectedCategory;
+  final ValueChanged<MilestoneCategory> onCategorySelected;
 
-  double get _layoutHeight {
-    final selected = selectedCategory;
+  const _MilestoneViewport({
+    required this.width,
+    required this.selectedCategory,
+    required this.onCategorySelected,
+    super.key,
+  });
 
-    if (selected != null) {
-      return _groupHeights[selected] ?? 360;
+  @override
+  State<_MilestoneViewport> createState() => _MilestoneViewportState();
+}
+
+class _MilestoneViewportState extends State<_MilestoneViewport>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
+  late MilestoneCategory? _shownCategory;
+  _MilestoneAnimation? _transition;
+  bool _selectionPending = false;
+  bool _transitionScheduled = false;
+
+  final Map<_GroupId, GlobalKey> _groupKeys = {};
+  final Map<_GroupId, GlobalKey> _dividerKeys = {};
+
+  bool get _isTransitioning => _transition != null;
+  MilestoneLayoutGeometry get _geometry =>
+      MilestoneLayoutGeometry(widget.width);
+  bool get _inputLocked =>
+      _selectionPending ||
+      _isTransitioning ||
+      widget.selectedCategory != _shownCategory;
+
+  @override
+  void initState() {
+    super.initState();
+    _shownCategory = widget.selectedCategory;
+    _controller = AnimationController(
+      vsync: this,
+      duration: AboutMilestoneTransition.duration,
+    )..addStatusListener(_onAnimationStatus);
+  }
+
+  @override
+  void didUpdateWidget(covariant _MilestoneViewport oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.selectedCategory != _shownCategory) {
+      _scheduleTransition();
     }
+  }
 
-    double height = 0;
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
-    for (final category in MilestoneCategory.values) {
-      final bottom = (_groupHeights[category] ?? 360) + category.topOffset;
+  void _selectCategory(MilestoneCategory category) {
+    if (_inputLocked) return;
 
-      if (bottom > height) {
-        height = bottom;
+    setState(() {
+      _selectionPending = true;
+    });
+    widget.onCategorySelected(category);
+    _scheduleTransition();
+  }
+
+  void _scheduleTransition() {
+    if (_transitionScheduled || _isTransitioning) return;
+    _transitionScheduled = true;
+
+    // Read the offstage groups only after the latest layout has completed.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _transitionScheduled = false;
+      if (!mounted || _isTransitioning) return;
+
+      final selected = widget.selectedCategory;
+      if (selected == _shownCategory) {
+        if (_selectionPending) {
+          setState(() {
+            _selectionPending = false;
+          });
+        }
+        return;
       }
-    }
 
-    return height;
+      final from = _geometry.calculate(_shownCategory, _measureGroup);
+      final to = _geometry.calculate(selected, _measureGroup);
+
+      setState(() {
+        _selectionPending = false;
+        if (from == null || to == null) {
+          // If a measurement is unavailable, use the natural layout rather
+          // than animate with a guessed height or leave input locked.
+          _shownCategory = selected;
+          return;
+        }
+        _transition = (target: selected, from: from, to: to);
+      });
+
+      if (_isTransitioning) {
+        _controller.forward(from: 0);
+      }
+    });
   }
 
-  double _groupHeight(MilestoneCategory category) {
-    return _groupHeights[category] ?? 360;
-  }
-
-  void _updateGroupHeight(
-    MilestoneCategory category,
-    double height,
-  ) {
-    if (_groupHeights[category] == height) {
+  void _onAnimationStatus(AnimationStatus status) {
+    final transition = _transition;
+    if (status != AnimationStatus.completed || transition == null || !mounted) {
       return;
     }
 
     setState(() {
-      _groupHeights[category] = height;
+      _shownCategory = transition.target;
+      _transition = null;
     });
+
+    // An external selection made during the animation is handled once it ends.
+    if (widget.selectedCategory != _shownCategory) {
+      _scheduleTransition();
+    }
   }
 
-  Rect _calculateRect(
+  MilestoneGroupMetrics? _measureGroup(
     MilestoneCategory category,
-    double totalWidth,
+    bool isExpanded,
   ) {
-    final availableWidth = totalWidth - 64;
-    final layoutHeight = _layoutHeight;
-    final groupHeight = _groupHeight(category);
+    final id = (category, isExpanded);
+    final group = _groupKeys[id]?.currentContext?.findRenderObject();
+    final divider = _dividerKeys[id]?.currentContext?.findRenderObject();
 
-    if (selectedCategory != null) {
-      if (category == selectedCategory) {
-        return Rect.fromLTWH(
-          44,
-          0,
-          totalWidth - 88,
-          groupHeight,
-        );
-      }
+    if (group is! RenderBox ||
+        divider is! RenderBox ||
+        !group.attached ||
+        !divider.attached ||
+        !group.hasSize ||
+        !divider.hasSize) {
+      return null;
+    }
 
-      final isLeft = category.index < selectedCategory!.index;
+    final expectedWidth = isExpanded
+        ? _geometry.expandedWidth
+        : _geometry.overviewWidth(category);
+    final dividerTop = divider.localToGlobal(Offset.zero, ancestor: group).dy;
 
-      final remainingCategories = MilestoneCategory.values
-          .where((item) => item != selectedCategory)
-          .toList();
+    if (!group.size.height.isFinite ||
+        (group.size.width - expectedWidth).abs() > 0.01 ||
+        !dividerTop.isFinite) {
+      return null;
+    }
 
-      final totalWeight = remainingCategories.fold<double>(
-        0,
-        (sum, item) => sum + 44 + item.topOffset,
-      );
+    return (height: group.size.height, dividerTop: dividerTop);
+  }
 
-      final height = layoutHeight * (44 + category.topOffset) / totalWeight;
+  Widget _buildMeasurementGroup(MilestoneCategory category, bool isExpanded) {
+    final id = (category, isExpanded);
 
-      final isTop = category == remainingCategories.first;
+    return SizedBox(
+      width: isExpanded
+          ? _geometry.expandedWidth
+          : _geometry.overviewWidth(category),
+      child: _buildGroup(
+        category,
+        isExpanded,
+        key: _groupKeys.putIfAbsent(id, () => GlobalKey()),
+        dividerKey: _dividerKeys.putIfAbsent(id, () => GlobalKey()),
+      ),
+    );
+  }
 
-      return Rect.fromLTWH(
-        isLeft ? 0 : totalWidth - 44,
-        isTop ? 0 : layoutHeight - height,
-        44,
-        height,
+  Widget _buildMeasurements() {
+    // Both modes are laid out at their final width, independently of the
+    // visible animation. Offstage children never paint or receive pointer hits.
+    return Offstage(
+      child: ExcludeFocus(
+        child: ExcludeSemantics(
+          child: TickerMode(
+            enabled: false,
+            child: Column(
+              children: [
+                for (final category in MilestoneCategory.values)
+                  _buildMeasurementGroup(category, false),
+                for (final category in MilestoneCategory.values)
+                  _buildMeasurementGroup(category, true),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildRestingLayout(MilestoneCategory? selected) {
+    if (selected == null) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final category in MilestoneCategory.values) ...[
+            if (category != MilestoneCategory.values.first)
+              const SizedBox(width: MilestoneLayoutGeometry.gap),
+            SizedBox(
+              width: _geometry.overviewWidth(category),
+              child: Padding(
+                padding: EdgeInsets.only(top: category.topOffset),
+                child: _buildGroup(category, false),
+              ),
+            ),
+          ],
+        ],
       );
     }
 
-    return switch (category) {
-      MilestoneCategory.certifications => Rect.fromLTWH(
-        0,
-        0,
-        availableWidth * 3 / 12,
-        groupHeight,
-      ),
-      MilestoneCategory.honorsAndAwards => Rect.fromLTWH(
-        availableWidth * 3 / 12 + 32,
-        24,
-        availableWidth * 5 / 12,
-        groupHeight,
-      ),
-      MilestoneCategory.pressAndMedia => Rect.fromLTWH(
-        availableWidth * 8 / 12 + 64,
-        48,
-        availableWidth * 4 / 12,
-        groupHeight,
-      ),
-    };
+    return Stack(
+      fit: StackFit.passthrough,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: MilestoneLayoutGeometry.railWidth,
+          ),
+          child: _buildGroup(selected, true),
+        ),
+        Positioned.fill(
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final rails = _geometry.railRects(
+                selected,
+                constraints.maxHeight,
+              );
+
+              return Stack(
+                children: [
+                  for (final entry in rails.entries)
+                    Positioned.fromRect(
+                      rect: entry.value,
+                      child: AboutMilestoneRail(
+                        label: entry.key.label,
+                        color: entry.key.color,
+                        onPressed: () => _selectCategory(entry.key),
+                      ),
+                    ),
+                ],
+              );
+            },
+          ),
+        ),
+      ],
+    );
   }
 
   Widget _buildExpandedContent() {
@@ -160,73 +326,59 @@ class _AboutMilestoneLayoutState extends State<AboutMilestoneLayout> {
     );
   }
 
-  Widget _buildGroup(MilestoneCategory category) {
-    final isExpanded = widget.selectedCategory == category;
-
+  Widget _buildGroup(
+    MilestoneCategory category,
+    bool isExpanded, {
+    Key? key,
+    Key? dividerKey,
+  }) {
     return AboutMilestoneGroup(
+      key: key,
+      dividerKey: dividerKey,
       title: category.label,
       color: category.color,
       isExpanded: isExpanded,
-      onTogglePressed: () => widget.onCategorySelected(category),
+      onTogglePressed: () => _selectCategory(category),
       children: isExpanded
           ? [_buildExpandedContent()]
           : const [
-              AboutRecordItem(
-                title: "title",
-                period: "period",
-              ),
+              AboutRecordItem(title: "title", period: "period"),
               SizedBox(height: 16),
-              AboutRecordItem(
-                title: "title",
-                period: "period",
-              ),
+              AboutRecordItem(title: "title", period: "period"),
             ],
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        return AnimatedContainer(
-          duration: const Duration(milliseconds: 650),
-          curve: Curves.easeInOut,
-          height: _layoutHeight,
-          child: Stack(
-            children: [
-              for (final category in MilestoneCategory.values)
-                AnimatedPositioned.fromRect(
-                  key: ValueKey(category),
-                  rect: _calculateRect(
-                    category,
-                    constraints.maxWidth,
-                  ),
-                  duration: const Duration(milliseconds: 650),
-                  curve: Curves.easeInOut,
-                  child: AboutMilestoneTransition(
-                    isCollapsed:
-                        widget.selectedCategory != null &&
-                        widget.selectedCategory != category,
-                    contentWidth: _calculateRect(
-                      category,
-                      constraints.maxWidth,
-                    ).width,
-                    group: AboutMilestoneSizeReporter(
-                      onHeightChanged: (height) =>
-                          _updateGroupHeight(category, height),
-                      child: _buildGroup(category),
-                    ),
-                    rail: AboutMilestoneRail(
-                      label: category.label,
-                      color: category.color,
-                      onPressed: () => widget.onCategorySelected(category),
-                    ),
-                  ),
-                ),
-            ],
+    final transition = _transition;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        IgnorePointer(
+          ignoring: _inputLocked,
+          child: ExcludeFocus(
+            excluding: _inputLocked,
+            child: ExcludeSemantics(
+              excluding: _inputLocked,
+              child: transition != null
+                  ? AnimatedBuilder(
+                      animation: _controller,
+                      builder: (context, child) => AboutMilestoneTransition(
+                        from: transition.from,
+                        to: transition.to,
+                        progress: _controller.value,
+                        outgoing: _buildRestingLayout(_shownCategory),
+                        incoming: _buildRestingLayout(transition.target),
+                      ),
+                    )
+                  : _buildRestingLayout(_shownCategory),
+            ),
           ),
-        );
-      },
+        ),
+        _buildMeasurements(),
+      ],
     );
   }
 }

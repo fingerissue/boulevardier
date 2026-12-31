@@ -1,3 +1,4 @@
+import 'package:boulevardier/features/about/models/milestone_geometry.dart';
 import 'package:material_ui/material_ui.dart';
 
 class AboutMilestoneRail extends StatelessWidget {
@@ -17,15 +18,16 @@ class AboutMilestoneRail extends StatelessWidget {
     return Tooltip(
       message: label,
       child: SizedBox(
-        width: 44,
+        width: MilestoneLayoutGeometry.railWidth,
         child: TextButton(
           style: TextButton.styleFrom(
             padding: const EdgeInsets.all(0),
             minimumSize: const Size(0, 0),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           onPressed: onPressed,
           child: SizedBox(
-            width: 4,
+            width: MilestoneLayoutGeometry.railLineWidth,
             height: double.infinity,
             child: ColoredBox(color: color),
           ),
