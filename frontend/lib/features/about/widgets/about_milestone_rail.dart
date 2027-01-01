@@ -22,14 +22,19 @@ class AboutMilestoneRail extends StatelessWidget {
         child: TextButton(
           style: TextButton.styleFrom(
             padding: const EdgeInsets.all(0),
-            minimumSize: const Size(0, 0),
+            minimumSize: const Size(
+              0,
+              0,
+            ),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           onPressed: onPressed,
           child: SizedBox(
             width: MilestoneLayoutGeometry.railLineWidth,
             height: double.infinity,
-            child: ColoredBox(color: color),
+            child: ColoredBox(
+              color: color,
+            ),
           ),
         ),
       ),

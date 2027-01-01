@@ -39,7 +39,9 @@ class _RollingPeriodState extends State<RollingPeriod>
 
     _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 2600),
+      duration: const Duration(
+        milliseconds: 2600,
+      ),
     );
 
     _animation = _controller.drive(
@@ -64,7 +66,10 @@ class _RollingPeriodState extends State<RollingPeriod>
         builder: (context, child) => Opacity(
           opacity: _controller.isCompleted ? 0 : 1,
           child: Transform.translate(
-            offset: Offset(_animation.value * _distance, 0),
+            offset: Offset(
+              _animation.value * _distance,
+              0,
+            ),
             child: child,
           ),
         ),

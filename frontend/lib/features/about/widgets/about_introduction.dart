@@ -19,7 +19,10 @@ class AboutIntroduction extends StatelessWidget {
         boxShadow: const [
           BoxShadow(
             color: AppColors.ink,
-            offset: Offset(6, 6),
+            offset: Offset(
+              6,
+              6,
+            ),
           ),
         ],
         borderRadius: BorderRadius.circular(16),
@@ -110,7 +113,9 @@ class AboutIntroduction extends StatelessWidget {
             "추가적인 문구",
             style: AppTypography.label.copyWith(
               fontSize: 12,
-              color: AppColors.background.withValues(alpha: 0.8),
+              color: AppColors.background.withValues(
+                alpha: 0.8,
+              ),
             ),
           ),
         ],

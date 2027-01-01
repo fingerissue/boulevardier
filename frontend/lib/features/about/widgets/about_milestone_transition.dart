@@ -33,7 +33,10 @@ class AboutMilestoneTransition extends StatelessWidget {
     final movementEnd = _fadeMilliseconds + _movementMilliseconds;
     final movement = Curves.easeInOut.transform(
       ((elapsed - _fadeMilliseconds) / _movementMilliseconds)
-          .clamp(0.0, 1.0)
+          .clamp(
+            0.0,
+            1.0,
+          )
           .toDouble(),
     );
     final fadingOut = elapsed < _fadeMilliseconds;
@@ -42,7 +45,11 @@ class AboutMilestoneTransition extends StatelessWidget {
     // Content is only visible at its own measured geometry. During the
     // movement, just the colored rules and the section height interpolate.
     return SizedBox(
-      height: ui.lerpDouble(from.height, to.height, movement),
+      height: ui.lerpDouble(
+        from.height,
+        to.height,
+        movement,
+      ),
       child: Stack(
         children: [
           Positioned.fill(
@@ -64,7 +71,10 @@ class AboutMilestoneTransition extends StatelessWidget {
                     (fadingOut
                             ? 1 - elapsed / _fadeMilliseconds
                             : (elapsed - movementEnd) / _fadeMilliseconds)
-                        .clamp(0.0, 1.0)
+                        .clamp(
+                          0.0,
+                          1.0,
+                        )
                         .toDouble(),
                 child: fadingOut ? outgoing : incoming,
               ),
@@ -96,7 +106,11 @@ class _MilestoneLinePainter extends CustomPainter {
       final end = to[category]!;
       final startVertical = start.height > start.width;
       final endVertical = end.height > end.width;
-      final center = Offset.lerp(start.center, end.center, progress)!;
+      final center = Offset.lerp(
+        start.center,
+        end.center,
+        progress,
+      )!;
       final length = ui.lerpDouble(
         startVertical ? start.height : start.width,
         endVertical ? end.height : end.width,
@@ -112,7 +126,12 @@ class _MilestoneLinePainter extends CustomPainter {
         endVertical ? math.pi / 2 : 0,
         progress,
       )!;
-      final radius = Offset(math.cos(angle), math.sin(angle)) * (length / 2);
+      final radius =
+          Offset(
+            math.cos(angle),
+            math.sin(angle),
+          ) *
+          (length / 2);
 
       canvas.drawLine(
         center - radius,

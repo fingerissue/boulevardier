@@ -29,7 +29,9 @@ class JournalCard extends StatelessWidget {
             flex: 2,
             child: AspectRatio(
               aspectRatio: 16.0 / 9.0,
-              child: ImageFrame(child: image),
+              child: ImageFrame(
+                child: image,
+              ),
             ),
           ),
           const SizedBox(

@@ -16,9 +16,11 @@ class _AboutMilestonesState extends State<AboutMilestones> {
   MilestoneCategory? _selectedCategory;
 
   void _selectCategory(MilestoneCategory category) {
-    setState(() {
-      _selectedCategory = category == _selectedCategory ? null : category;
-    });
+    setState(
+      () {
+        _selectedCategory = category == _selectedCategory ? null : category;
+      },
+    );
   }
 
   @override

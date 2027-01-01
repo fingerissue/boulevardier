@@ -22,10 +22,12 @@ class AboutMilestoneLayout extends StatelessWidget {
       builder: (context, constraints) {
         // A resize or text-scale change invalidates both sets of measurements.
         return _MilestoneViewport(
-          key: ValueKey((
-            constraints.maxWidth,
-            MediaQuery.textScalerOf(context),
-          )),
+          key: ValueKey(
+            (
+              constraints.maxWidth,
+              MediaQuery.textScalerOf(context),
+            ),
+          ),
           width: constraints.maxWidth,
           selectedCategory: selectedCategory,
           onCategorySelected: onCategorySelected,
@@ -104,9 +106,11 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
   void _selectCategory(MilestoneCategory category) {
     if (_inputLocked) return;
 
-    setState(() {
-      _selectionPending = true;
-    });
+    setState(
+      () {
+        _selectionPending = true;
+      },
+    );
     widget.onCategorySelected(category);
     _scheduleTransition();
   }
@@ -116,38 +120,52 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
     _transitionScheduled = true;
 
     // Read the offstage groups only after the latest layout has completed.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _transitionScheduled = false;
-      if (!mounted || _isTransitioning) return;
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) {
+        _transitionScheduled = false;
+        if (!mounted || _isTransitioning) return;
 
-      final selected = widget.selectedCategory;
-      if (selected == _shownCategory) {
-        if (_selectionPending) {
-          setState(() {
-            _selectionPending = false;
-          });
-        }
-        return;
-      }
-
-      final from = _geometry.calculate(_shownCategory, _measureGroup);
-      final to = _geometry.calculate(selected, _measureGroup);
-
-      setState(() {
-        _selectionPending = false;
-        if (from == null || to == null) {
-          // If a measurement is unavailable, use the natural layout rather
-          // than animate with a guessed height or leave input locked.
-          _shownCategory = selected;
+        final selected = widget.selectedCategory;
+        if (selected == _shownCategory) {
+          if (_selectionPending) {
+            setState(
+              () {
+                _selectionPending = false;
+              },
+            );
+          }
           return;
         }
-        _transition = (target: selected, from: from, to: to);
-      });
 
-      if (_isTransitioning) {
-        _controller.forward(from: 0);
-      }
-    });
+        final from = _geometry.calculate(
+          _shownCategory,
+          _measureGroup,
+        );
+        final to = _geometry.calculate(
+          selected,
+          _measureGroup,
+        );
+
+        setState(
+          () {
+            _selectionPending = false;
+            if (from == null || to == null) {
+              // If a measurement is unavailable, use the natural layout rather
+              // than animate with a guessed height or leave input locked.
+              _shownCategory = selected;
+              return;
+            }
+            _transition = (target: selected, from: from, to: to);
+          },
+        );
+
+        if (_isTransitioning) {
+          _controller.forward(
+            from: 0,
+          );
+        }
+      },
+    );
   }
 
   void _onAnimationStatus(AnimationStatus status) {
@@ -156,10 +174,12 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
       return;
     }
 
-    setState(() {
-      _shownCategory = transition.target;
-      _transition = null;
-    });
+    setState(
+      () {
+        _shownCategory = transition.target;
+        _transition = null;
+      },
+    );
 
     // An external selection made during the animation is handled once it ends.
     if (widget.selectedCategory != _shownCategory) {
@@ -187,7 +207,12 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
     final expectedWidth = isExpanded
         ? _geometry.expandedWidth
         : _geometry.overviewWidth(category);
-    final dividerTop = divider.localToGlobal(Offset.zero, ancestor: group).dy;
+    final dividerTop = divider
+        .localToGlobal(
+          Offset.zero,
+          ancestor: group,
+        )
+        .dy;
 
     if (!group.size.height.isFinite ||
         (group.size.width - expectedWidth).abs() > 0.01 ||
@@ -208,8 +233,14 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
       child: _buildGroup(
         category,
         isExpanded,
-        key: _groupKeys.putIfAbsent(id, () => GlobalKey()),
-        dividerKey: _dividerKeys.putIfAbsent(id, () => GlobalKey()),
+        key: _groupKeys.putIfAbsent(
+          id,
+          () => GlobalKey(),
+        ),
+        dividerKey: _dividerKeys.putIfAbsent(
+          id,
+          () => GlobalKey(),
+        ),
       ),
     );
   }
@@ -225,9 +256,15 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
             child: Column(
               children: [
                 for (final category in MilestoneCategory.values)
-                  _buildMeasurementGroup(category, false),
+                  _buildMeasurementGroup(
+                    category,
+                    false,
+                  ),
                 for (final category in MilestoneCategory.values)
-                  _buildMeasurementGroup(category, true),
+                  _buildMeasurementGroup(
+                    category,
+                    true,
+                  ),
               ],
             ),
           ),
@@ -243,12 +280,19 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
         children: [
           for (final category in MilestoneCategory.values) ...[
             if (category != MilestoneCategory.values.first)
-              const SizedBox(width: MilestoneLayoutGeometry.gap),
+              const SizedBox(
+                width: MilestoneLayoutGeometry.gap,
+              ),
             SizedBox(
               width: _geometry.overviewWidth(category),
               child: Padding(
-                padding: EdgeInsets.only(top: category.topOffset),
-                child: _buildGroup(category, false),
+                padding: EdgeInsets.only(
+                  top: category.topOffset,
+                ),
+                child: _buildGroup(
+                  category,
+                  false,
+                ),
               ),
             ),
           ],
@@ -263,7 +307,10 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
           padding: const EdgeInsets.symmetric(
             horizontal: MilestoneLayoutGeometry.railWidth,
           ),
-          child: _buildGroup(selected, true),
+          child: _buildGroup(
+            selected,
+            true,
+          ),
         ),
         Positioned.fill(
           child: LayoutBuilder(
@@ -301,24 +348,52 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AboutRecordItem(title: "title", period: "period"),
-              SizedBox(height: 16),
-              AboutRecordItem(title: "title", period: "period"),
-              SizedBox(height: 16),
-              AboutRecordItem(title: "title", period: "period"),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
+              SizedBox(
+                height: 16,
+              ),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
+              SizedBox(
+                height: 16,
+              ),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
             ],
           ),
         ),
-        SizedBox(width: 32),
+        SizedBox(
+          width: 32,
+        ),
         Expanded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              AboutRecordItem(title: "title", period: "period"),
-              SizedBox(height: 16),
-              AboutRecordItem(title: "title", period: "period"),
-              SizedBox(height: 16),
-              AboutRecordItem(title: "title", period: "period"),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
+              SizedBox(
+                height: 16,
+              ),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
+              SizedBox(
+                height: 16,
+              ),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
             ],
           ),
         ),
@@ -342,9 +417,17 @@ class _MilestoneViewportState extends State<_MilestoneViewport>
       children: isExpanded
           ? [_buildExpandedContent()]
           : const [
-              AboutRecordItem(title: "title", period: "period"),
-              SizedBox(height: 16),
-              AboutRecordItem(title: "title", period: "period"),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
+              SizedBox(
+                height: 16,
+              ),
+              AboutRecordItem(
+                title: "title",
+                period: "period",
+              ),
             ],
     );
   }

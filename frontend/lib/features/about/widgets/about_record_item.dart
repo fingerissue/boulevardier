@@ -43,7 +43,9 @@ class AboutRecordItem extends StatelessWidget {
           period,
           style: AppTypography.body.copyWith(
             fontSize: 12,
-            color: AppColors.ink.withValues(alpha: 0.6),
+            color: AppColors.ink.withValues(
+              alpha: 0.6,
+            ),
           ),
         ),
       ],

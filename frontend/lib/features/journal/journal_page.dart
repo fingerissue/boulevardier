@@ -6,6 +6,8 @@ class JournalPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SiteLayout(child: Text("Journal"));
+    return const SiteLayout(
+      child: Text("Journal"),
+    );
   }
 }

@@ -67,7 +67,9 @@ class WorkCard extends StatelessWidget {
                 year,
                 style: AppTypography.body.copyWith(
                   fontSize: 12,
-                  color: AppColors.ink.withValues(alpha: 0.7),
+                  color: AppColors.ink.withValues(
+                    alpha: 0.7,
+                  ),
                 ),
               ),
             ],
@@ -78,7 +80,9 @@ class WorkCard extends StatelessWidget {
           SizedBox(
             width: double.infinity,
             height: 256,
-            child: ImageFrame(child: image),
+            child: ImageFrame(
+              child: image,
+            ),
           ),
           const SizedBox(
             height: 20,

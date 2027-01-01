@@ -77,7 +77,9 @@ class AboutRecord extends StatelessWidget {
               ),
               Text(
                 "Experience",
-                style: AppTypography.heading.copyWith(fontSize: 24),
+                style: AppTypography.heading.copyWith(
+                  fontSize: 24,
+                ),
               ),
               const SizedBox(
                 height: 8,

@@ -75,7 +75,10 @@ class MilestoneLayoutGeometry {
     if (selected == null) {
       double left = 0;
       for (final category in MilestoneCategory.values) {
-        final metrics = measureGroup(category, false);
+        final metrics = measureGroup(
+          category,
+          false,
+        );
         if (metrics == null) return null;
 
         final groupWidth = overviewWidth(category);
@@ -90,7 +93,10 @@ class MilestoneLayoutGeometry {
         left += groupWidth + gap;
       }
     } else {
-      final metrics = measureGroup(selected, true);
+      final metrics = measureGroup(
+        selected,
+        true,
+      );
       if (metrics == null) return null;
 
       height = metrics.height;
@@ -101,7 +107,10 @@ class MilestoneLayoutGeometry {
         dividerThickness,
       );
 
-      for (final entry in railRects(selected, height).entries) {
+      for (final entry in railRects(
+        selected,
+        height,
+      ).entries) {
         final rail = entry.value;
         lines[entry.key] = Rect.fromLTWH(
           rail.center.dx - railLineWidth / 2,
@@ -112,6 +121,9 @@ class MilestoneLayoutGeometry {
       }
     }
 
-    return MilestoneGeometry(height: height, lines: lines);
+    return MilestoneGeometry(
+      height: height,
+      lines: lines,
+    );
   }
 }

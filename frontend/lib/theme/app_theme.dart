@@ -6,6 +6,8 @@ class AppTheme {
   static final ThemeData light = ThemeData(
     scaffoldBackgroundColor: AppColors.background,
     fontFamily: AppTypography.bodyFont,
-    colorScheme: ColorScheme.fromSeed(seedColor: AppColors.green),
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: AppColors.green,
+    ),
   );
 }
