@@ -12,7 +12,10 @@ class SiteCard extends StatelessWidget {
     required this.child,
     required this.shadowColor,
     this.backgroundColor = Colors.white,
-    this.shadowOffset = const Offset(6, 6),
+    this.shadowOffset = const Offset(
+      6,
+      6,
+    ),
     super.key,
   });
 
@@ -22,7 +25,10 @@ class SiteCard extends StatelessWidget {
       padding: const EdgeInsets.all(AppSpacing.cardPadding),
       decoration: BoxDecoration(
         color: backgroundColor,
-        border: Border.all(color: AppColors.ink, width: 2),
+        border: Border.all(
+          color: AppColors.ink,
+          width: 2,
+        ),
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(

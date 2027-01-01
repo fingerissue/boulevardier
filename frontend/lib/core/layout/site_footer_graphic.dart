@@ -8,7 +8,10 @@ class SiteFooterGraphic extends StatelessWidget {
   Widget build(BuildContext context) {
     return const CustomPaint(
       painter: _SiteFooterPainter(),
-      size: Size(102, 150),
+      size: Size(
+        102,
+        150,
+      ),
     );
   }
 }
@@ -19,24 +22,57 @@ class _SiteFooterPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(size.width / 102, size.height / 150);
+    canvas.scale(
+      size.width / 102,
+      size.height / 150,
+    );
 
     final yellowPath = Path()
-      ..moveTo(14, 0)
-      ..lineTo(102, 0)
-      ..lineTo(102, 83)
-      ..lineTo(52, 83)
+      ..moveTo(
+        14,
+        0,
+      )
+      ..lineTo(
+        102,
+        0,
+      )
+      ..lineTo(
+        102,
+        83,
+      )
+      ..lineTo(
+        52,
+        83,
+      )
       ..close();
 
     final bluePath = Path()
-      ..moveTo(52, 83)
-      ..lineTo(102, 83)
-      ..lineTo(102, 150)
-      ..lineTo(0, 150)
+      ..moveTo(
+        52,
+        83,
+      )
+      ..lineTo(
+        102,
+        83,
+      )
+      ..lineTo(
+        102,
+        150,
+      )
+      ..lineTo(
+        0,
+        150,
+      )
       ..close();
 
-    canvas.drawPath(yellowPath, Paint()..color = AppColors.yellow);
-    canvas.drawPath(bluePath, Paint()..color = AppColors.blue);
+    canvas.drawPath(
+      yellowPath,
+      Paint()..color = AppColors.yellow,
+    );
+    canvas.drawPath(
+      bluePath,
+      Paint()..color = AppColors.blue,
+    );
 
     canvas.restore();
   }

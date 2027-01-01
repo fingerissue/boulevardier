@@ -19,14 +19,21 @@ class SiteHeader extends StatelessWidget {
       ),
       decoration: const BoxDecoration(
         color: AppColors.surface,
-        border: Border(bottom: BorderSide(color: AppColors.ink, width: 2.0)),
+        border: Border(
+          bottom: BorderSide(
+            color: AppColors.ink,
+            width: 2.0,
+          ),
+        ),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              vertical: 8,
+            ),
             child: InkWell(
               onTap: () => context.go("/"),
               child: Row(
@@ -75,7 +82,10 @@ class SiteHeader extends StatelessWidget {
                   const SizedBox(
                     width: 8,
                   ),
-                  const Text("Fingerissue", style: AppTypography.wordmark),
+                  const Text(
+                    "Fingerissue",
+                    style: AppTypography.wordmark,
+                  ),
                 ],
               ),
             ),

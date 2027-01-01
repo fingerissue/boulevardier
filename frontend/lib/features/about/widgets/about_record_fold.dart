@@ -8,7 +8,10 @@ class AboutRecordFold extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomPaint(
       painter: _AboutRecordFoldPainter(),
-      size: const Size(32, 32),
+      size: const Size(
+        32,
+        32,
+      ),
     );
   }
 }
@@ -17,9 +20,18 @@ class _AboutRecordFoldPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final path = Path()
-      ..moveTo(0, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(0, size.height)
+      ..moveTo(
+        0,
+        0,
+      )
+      ..lineTo(
+        size.width,
+        0,
+      )
+      ..lineTo(
+        0,
+        size.height,
+      )
       ..close();
 
     final fillPaint = Paint()..color = AppColors.yellow;
@@ -30,8 +42,14 @@ class _AboutRecordFoldPainter extends CustomPainter {
       ..strokeWidth = 2
       ..strokeJoin = StrokeJoin.bevel;
 
-    canvas.drawPath(path, fillPaint);
-    canvas.drawPath(path, borderPaint);
+    canvas.drawPath(
+      path,
+      fillPaint,
+    );
+    canvas.drawPath(
+      path,
+      borderPaint,
+    );
   }
 
   @override

@@ -24,14 +24,20 @@ class HomeHero extends StatelessWidget {
                 Text.rich(
                   const TextSpan(
                     children: [
-                      TextSpan(text: "Beyond the code,\n"),
+                      TextSpan(
+                        text: "Beyond the code,\n",
+                      ),
                       TextSpan(
                         text: "behind the creator.",
-                        style: TextStyle(color: AppColors.red),
+                        style: TextStyle(
+                          color: AppColors.red,
+                        ),
                       ),
                     ],
                   ),
-                  style: AppTypography.display.copyWith(height: 1.05),
+                  style: AppTypography.display.copyWith(
+                    height: 1.05,
+                  ),
                 ),
                 const SizedBox(
                   height: 24,

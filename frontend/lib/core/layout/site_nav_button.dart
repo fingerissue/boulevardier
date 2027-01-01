@@ -31,28 +31,51 @@ class _SiteNavButtonState extends State<SiteNavButton> {
 
     return MouseRegion(
       onEnter: (event) {
-        setState(() {
-          _isHovered = true;
-        });
+        setState(
+          () {
+            _isHovered = true;
+          },
+        );
       },
       onExit: (event) {
-        setState(() {
-          _isHovered = false;
-        });
+        setState(
+          () {
+            _isHovered = false;
+          },
+        );
       },
       child: Transform.translate(
-        offset: isActive ? const Offset(0, 2) : const Offset(0, 0),
+        offset: isActive
+            ? const Offset(
+                0,
+                2,
+              )
+            : const Offset(
+                0,
+                0,
+              ),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 180),
+          duration: const Duration(
+            milliseconds: 180,
+          ),
           curve: Curves.easeOut,
           constraints: BoxConstraints(
             minHeight: _isHovered && !isActive ? 50 : 44,
           ),
           foregroundDecoration: const BoxDecoration(
             border: Border(
-              top: BorderSide(color: AppColors.ink, width: 2),
-              left: BorderSide(color: AppColors.ink, width: 2),
-              right: BorderSide(color: AppColors.ink, width: 2),
+              top: BorderSide(
+                color: AppColors.ink,
+                width: 2,
+              ),
+              left: BorderSide(
+                color: AppColors.ink,
+                width: 2,
+              ),
+              right: BorderSide(
+                color: AppColors.ink,
+                width: 2,
+              ),
             ),
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(_tabBorderRadius),

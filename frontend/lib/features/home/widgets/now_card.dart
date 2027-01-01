@@ -35,7 +35,10 @@ class NowCard extends StatelessWidget {
       child: SiteCard(
         shadowColor: AppColors.ink,
         backgroundColor: AppColors.yellow,
-        shadowOffset: const Offset(5, 5),
+        shadowOffset: const Offset(
+          5,
+          5,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

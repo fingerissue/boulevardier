@@ -6,6 +6,8 @@ class WorksPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const SiteLayout(child: Text("Works"));
+    return const SiteLayout(
+      child: Text("Works"),
+    );
   }
 }
