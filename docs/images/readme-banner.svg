@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Boulevardier README banner — editable vector reconstruction.
+  Reference: readme-banner.png (original artwork).
+  To redesign: edit the palette, then the wordmark/byline, then the
+  illustration groups. All geometry uses the 2172 × 724 viewBox.
+  Typography uses the project's Bricolage Grotesque font when available.
+  The source contains editable text, so new project names need no tracing.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2172 724"
+     width="2172" height="724" role="img" aria-labelledby="banner-title banner-description">
+  <title id="banner-title">Boulevardier. — A FINGERISSUE project</title>
+  <desc id="banner-description">Ivory editorial banner with a bold black wordmark, a red period, and a graphic cocktail on a cobalt and green table.</desc>
+  <style>
+    /* Palette synced with frontend/lib/theme/app_colors.dart */
+    .background { fill: #FAF6ED; }
+    .surface { fill: #EFE8D8; }
+    .ink { fill: #1A1917; }
+    .red { fill: #C62B14; }
+    .blue { fill: #204CE5; }
+    .yellow { fill: #FFD644; }
+    .green { fill: #146C45; }
+    .glass-outline { fill: none; stroke: #1A1917; stroke-width: 13; stroke-linejoin: round; }
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("../../frontend/assets/fonts/bricolage_grotesque/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf") format("truetype");
+      font-weight: 200 800;
+    }
+    .wordmark {
+      font-family: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
+      font-size: 224px;
+      font-weight: 800;
+      letter-spacing: -10px;
+    }
+    .byline {
+      font-family: "Bricolage Grotesque", "Arial Black", Arial, sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      letter-spacing: 2px;
+    }
+  </style>
+  <defs>
+    <clipPath id="canvas">
+      <rect width="2172" height="724"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#canvas)">
+    <!-- Background and geometric color blocks -->
+    <g id="background">
+      <rect class="background" width="2172" height="724"/>
+      <rect class="blue" x="1432" width="740" height="488"/>
+      <circle class="yellow" cx="2212" cy="274" r="251"/>
+      <path class="surface" d="M0 724 1432 480H2172V724Z"/>
+      <path class="red" d="M0 724 837 577 1274 622 1273 657 980 724Z"/>
+      <path class="red" d="M1184 724 1273 691 1273 724Z"/>
+    </g>
+
+    <!-- Green cut-paper leaves, intentionally cropped at the top -->
+    <g id="foliage" class="green">
+      <path d="M1298 -40 1486 0Q1422 72 1347 104 1292 126 1274 162 1209 68 1298 -40Z"/>
+      <path d="M1500 -28 1624 -16Q1585 66 1521 119 1459 169 1379 280 1323 145 1406 60Z"/>
+      <path d="M1628 -15 1721 -25Q1681 92 1608 169 1620 64 1628 -15Z"/>
+    </g>
+
+    <!-- Cocktail illustration: move this group as a whole when reusing it -->
+    <g id="cocktail">
+      <ellipse id="coaster" class="green" cx="1727" cy="616" rx="352" ry="85"/>
+      <!-- The glass body, cocktail, rim and peel remain separate editable layers. -->
+      <path id="glass-body" class="background" d="M1548 247Q1548 217 1748 214 1944 214 1944 247L1943 590Q1943 632 1748 632 1548 632 1548 590Z"/>
+      <path id="liquid" class="red" d="M1564 383Q1564 348 1748 348 1930 348 1930 383L1930 540Q1930 584 1750 584 1564 584 1564 540Z"/>
+      <path id="peel" class="yellow" d="M1772 150Q1885 128 1918 208 1938 258 1903 340 1865 421 1744 465 1658 495 1591 526 1593 433 1653 396 1722 352 1850 335 1859 269 1772 150Z"/>
+      <path class="glass-outline" d="M1548 247V590Q1548 632 1748 632 1944 632 1944 590V247"/>
+      <ellipse id="rim" class="glass-outline" cx="1746" cy="250" rx="198" ry="35"/>
+    </g>
+
+    <!-- Keep live text for easy project renaming. The red period is a separate circle. -->
+    <g id="typography">
+      <text class="wordmark ink" x="47" y="391" textLength="1239" lengthAdjust="spacingAndGlyphs">Boulevardier</text>
+      <circle id="wordmark-period" class="red" cx="1318" cy="370" r="25"/>
+      <text class="byline ink" x="51" y="458">A FINGERISSUE PROJECT</text>
+    </g>
+  </g>
+</svg>
