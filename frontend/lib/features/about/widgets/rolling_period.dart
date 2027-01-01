@@ -61,9 +61,12 @@ class _RollingPeriodState extends State<RollingPeriod>
       onEnter: (_) => _startAnimation(),
       child: AnimatedBuilder(
         animation: _animation,
-        builder: (context, child) => Transform.translate(
-          offset: Offset(_animation.value * _distance, 0),
-          child: child,
+        builder: (context, child) => Opacity(
+          opacity: _controller.isCompleted ? 0 : 1,
+          child: Transform.translate(
+            offset: Offset(_animation.value * _distance, 0),
+            child: child,
+          ),
         ),
         child: Text(
           ".",
