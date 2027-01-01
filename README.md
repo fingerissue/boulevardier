@@ -7,7 +7,7 @@
 
 **Beyond the code, behind the creator.**
 
-Flutter · Dart · Personal Website
+Flutter · Rust (예정) · PostgreSQL (예정)
 
 [About the project](#about-boulevardier) · [Development](#development) · [Velog](https://velog.io/@fingerissue/posts)
 
@@ -25,8 +25,8 @@ Boulevardier는 FINGERISSUE의 개인 홈페이지 프로젝트입니다.
 | --- | --- |
 | **HOME** | 홈페이지의 첫인상과 주요 콘텐츠 |
 | **ABOUT** | FINGERISSUE에 대한 소개와 주요 이력 |
-| **WORKS** | 프로젝트와 결과물 |
-| **JOURNAL** | 생각과 제작 과정에 관한 기록 |
+| **WORKS** | 선별한 프로젝트와 창작물 |
+| **JOURNAL** | Velog의 제작 기록 및 글로 연결 |
 
 ## Tech Stack
 
@@ -38,13 +38,11 @@ Boulevardier는 FINGERISSUE의 개인 홈페이지 프로젝트입니다.
 
 ## Development
 
-GitHub Codespaces와 Dev Container를 지원합니다. 로컬 환경에서는 Flutter SDK가 필요합니다.
-
 프런트엔드 소스는 [`frontend/`](frontend/)에 있으며, 개발에 사용하는 스크립트는 [`scripts/`](scripts/)에 있습니다.
 
 ## Behind the Scenes
 
-프로젝트 이름을 정하는 순간부터 기획, 디자인, 개발까지. Boulevardier를 만들어 가는 이야기는 Velog에 기록하고 있습니다.
+프로젝트의 기획, 디자인, 개발 과정과 제작 비하인드를 공유하는 채널입니다.
 
 **[FINGERISSUE on Velog ↗](https://velog.io/@fingerissue/posts)**
 
