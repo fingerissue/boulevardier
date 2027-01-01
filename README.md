@@ -42,7 +42,7 @@ Boulevardier는 FINGERISSUE의 개인 홈페이지 프로젝트입니다.
 
 ## Behind the Scenes
 
-프로젝트의 기획, 디자인, 개발 과정과 제작 비하인드를 공유하는 채널입니다.
+Boulevardier의 기획, 디자인, 개발 과정과 제작 비하인드는 Velog에 차례로 공개할 예정입니다.
 
 **[FINGERISSUE on Velog ↗](https://velog.io/@fingerissue/posts)**
 
