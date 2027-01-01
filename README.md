@@ -1,10 +1,13 @@
-![Boulevardier — A FINGERISSUE project](docs/images/readme-banner.png)
+[![Boulevardier — A FINGERISSUE project](docs/images/readme-banner.png)](https://github.com/fingerissue)
+
+<!-- Editable vector reconstruction: docs/images/readme-banner.svg.
+     When the website domain is ready, replace the banner link above. -->
 
 <div align="center">
 
 **Beyond the code, behind the creator.**
 
-Flutter · Dart · Personal Website · In Development
+Flutter · Dart · Personal Website
 
 [About the project](#about-boulevardier) · [Development](#development) · [Velog](https://velog.io/@fingerissue/posts)
 
@@ -18,45 +21,24 @@ Boulevardier는 FINGERISSUE의 개인 홈페이지 프로젝트입니다.
 
 ## Inside Boulevardier
 
-| Page | Description | Status |
-| --- | --- | --- |
-| **HOME** | 홈페이지의 첫인상과 주요 콘텐츠 | UI 구현 중 |
-| **ABOUT** | FINGERISSUE에 대한 소개와 주요 이력 | UI 및 콘텐츠 작업 중 |
-| **WORKS** | 프로젝트와 결과물 | 개발 예정 |
-| **JOURNAL** | 생각과 제작 과정에 관한 기록 | 개발 예정 |
+| Page | Description |
+| --- | --- |
+| **HOME** | 홈페이지의 첫인상과 주요 콘텐츠 |
+| **ABOUT** | FINGERISSUE에 대한 소개와 주요 이력 |
+| **WORKS** | 프로젝트와 결과물 |
+| **JOURNAL** | 생각과 제작 과정에 관한 기록 |
 
 ## Tech Stack
 
-| Layer | Technology | Status |
-| --- | --- | --- |
-| Frontend | Flutter · Dart | 개발 중 |
-| Backend | Rust | 개발 예정 |
-| Database | PostgreSQL | 도입 예정 |
+| Layer | Technology |
+| --- | --- |
+| Frontend | Flutter · Dart |
+| Backend | Rust (예정) |
+| Database | PostgreSQL (예정) |
 
 ## Development
 
 GitHub Codespaces와 Dev Container를 지원합니다. 로컬 환경에서는 Flutter SDK가 필요합니다.
-
-### Run
-
-저장소 루트에서 실행합니다.
-
-```bash
-cd frontend
-flutter pub get
-cd ..
-bash scripts/frontend_dev.sh
-```
-
-웹 개발 서버는 포트 `8080`에서 실행됩니다.
-
-### Check
-
-```bash
-cd frontend
-flutter analyze
-flutter test
-```
 
 프런트엔드 소스는 [`frontend/`](frontend/)에 있으며, 개발에 사용하는 스크립트는 [`scripts/`](scripts/)에 있습니다.
 
